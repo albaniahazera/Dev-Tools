@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Tools - JSON Parser</title>
+</head>
+<body>
+    <main>
+        <h1>JSON Parser</h1>
+        <form>
+            <label for="key">Key:</label>
+            <input type="text" id="key" name="key">
+            <label for="value">Value:</label>
+            <input type="text" id="value" name="value">
+            <button type="submit">Submit</button>
+        </form>
+        <div id="output">
+        </div>
+        <button id="copy">copy to clipboard</button>
+    </main>
+    <style>
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        #key, #value {
+            padding: 4px;
+            font-family: monospace;
+        }
+
+        #output {
+            background-color: gray;
+            color: white;
+            border: 1px solid black;
+            margin-top: 10px;
+            padding: 4px;
+            font-family: monospace;
+        }
+    </style>
+    <script>
+        const key = document.getElementById("key");
+        const value = document.getElementById("value");
+        const output = document.getElementById("output");
+        const submitBtn = document.querySelector("form button[type='submit']");
+        const copyBtn = document.getElementById("copy");
+
+        submitBtn.addEventListener("click", (e) => {
+            if (!key.value || !value.value) {
+                alert("Please fill in both key and value");
+                return;
+            }
+            e.preventDefault();
+            const data = {};
+            data[key.value] = value.value;
+            output.innerHTML = JSON.stringify(data, null, 2);
+        });
+
+        if (!output.innerText) {
+            output.innerText = "No data yet";
+        }
+
+        // copy to clipboard
+        copyBtn.addEventListener("click", () => {
+            if (!output.innerText || output.innerText === "No data yet") {
+                alert("No data to copy");
+                return;
+            }
+            navigator.clipboard.writeText(output.innerText).then(() => {
+                alert("Copied to clipboard");
+            }).catch((err) => {
+                console.error("Could not copy text: ", err);
+            });
+        });
+
+    </script>
+</body>
+</html>
